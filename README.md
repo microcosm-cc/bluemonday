@@ -167,7 +167,7 @@ _Note: if an element is added by name as shown above, any matching regex will be
 
 It is also recommended to ensure multiple patterns don't overlap as order of execution is not guaranteed and can result in some rules being missed.
 ```go
-p.AllowElementsMatching(regex.MustCompile(`^my-element-`))
+p.AllowElementsMatching(regexp.MustCompile(`^my-element-`))
 ```
 
 Or add elements as a virtue of adding an attribute:
@@ -178,7 +178,7 @@ p.AllowAttrs("nowrap").OnElements("td", "th")
 
 Again, this also supports a regex pattern match alternative:
 ```go
-p.AllowAttrs("nowrap").OnElementsMatching(regex.MustCompile(`^my-element-`))
+p.AllowAttrs("nowrap").OnElementsMatching(regexp.MustCompile(`^my-element-`))
 ```
 
 Attributes can either be added to all elements:
@@ -235,10 +235,10 @@ p.AllowStyles("text-decoration").MatchingEnum("underline", "line-through", "none
 
 Or you can specify elements based on a regex pattern match:
 ```go
-p.AllowAttrs("style").OnElementsMatching(regex.MustCompile(`^my-element-`))
+p.AllowAttrs("style").OnElementsMatching(regexp.MustCompile(`^my-element-`))
 // Allow the 'text-decoration' property to be set to 'underline', 'line-through' or 'none'
 // on 'span' elements only
-p.AllowStyles("text-decoration").MatchingEnum("underline", "line-through", "none").OnElementsMatching(regex.MustCompile(`^my-element-`))
+p.AllowStyles("text-decoration").MatchingEnum("underline", "line-through", "none").OnElementsMatching(regexp.MustCompile(`^my-element-`))
 ```
 
 If you need more specific checking, you can create a handler that takes in a string and returns a bool to
