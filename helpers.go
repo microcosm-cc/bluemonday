@@ -279,11 +279,11 @@ func (p *Policy) AllowTables() {
 	p.AllowAttrs(
 		"scope",
 	).Matching(
-		regexp.MustCompile(`(?i)(?:row|col)(?:group)?`),
+		regexp.MustCompile(`(?i)^(?:row|col)(?:group)?$`),
 	).OnElements("td", "th")
 	p.AllowAttrs("valign").Matching(CellVerticalAlign).OnElements("td", "th")
 	p.AllowAttrs("nowrap").Matching(
-		regexp.MustCompile(`(?i)|nowrap`),
+		regexp.MustCompile(`(?i)^(?:|nowrap)$`),
 	).OnElements("td", "th")
 
 	// "tbody" "tfoot"
